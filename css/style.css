@@ -1,0 +1,459 @@
+/* ===== Spring Warmth Theme ===== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap');
+
+:root {
+  --honey:       #F4A623;
+  --honey-light: #FDE68A;
+  --petal:       #F9C784;
+  --cream:       #FFFBF2;
+  --sage:        #7BA05B;
+  --sage-dark:   #5A7A42;
+  --bark:        #6B4226;
+  --bark-light:  #A0673A;
+  --blush:       #F7D9C4;
+  --warm-white:  #FEFAF4;
+  --text-dark:   #3B2A1A;
+  --text-mid:    #6B4E30;
+}
+
+/* ---- Base ---- */
+body {
+  font-family: 'Lato', sans-serif;
+  background-color: var(--cream);
+  color: var(--text-dark);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
+  color: var(--bark);
+}
+
+a {
+  color: var(--sage-dark);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--honey);
+}
+
+/* ---- Navbar ---- */
+.navbar-spring {
+  background: linear-gradient(135deg, var(--honey) 0%, var(--petal) 60%, #F9E4A0 100%);
+  box-shadow: 0 2px 8px rgba(107, 66, 38, 0.18);
+  padding: 0.75rem 1.5rem;
+}
+
+.navbar-spring .navbar-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--bark) !important;
+  letter-spacing: 0.5px;
+}
+
+.navbar-spring .navbar-brand span {
+  color: var(--sage-dark);
+}
+
+.navbar-spring .nav-link {
+  color: var(--bark) !important;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.85rem !important;
+  border-radius: 20px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.navbar-spring .nav-link:hover,
+.navbar-spring .nav-link.active {
+  background: rgba(107, 66, 38, 0.12);
+  color: var(--bark) !important;
+}
+
+.navbar-toggler {
+  border-color: var(--bark);
+}
+
+/* ---- Hero ---- */
+.hero {
+  background: linear-gradient(160deg, #FEF3C7 0%, #FDE68A 40%, #D4EDDA 100%);
+  padding: 5rem 1rem 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 15% 85%, rgba(244, 166, 35, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(123, 160, 91, 0.15) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  color: var(--bark);
+  margin-bottom: 1rem;
+  text-shadow: 0 1px 3px rgba(255,255,255,0.6);
+}
+
+.hero .lead {
+  font-size: 1.2rem;
+  color: var(--text-mid);
+  max-width: 620px;
+  margin: 0 auto 2rem;
+}
+
+/* ---- Buttons ---- */
+.btn-honey {
+  background: var(--honey);
+  color: var(--bark);
+  border: none;
+  font-weight: 700;
+  border-radius: 30px;
+  padding: 0.6rem 1.6rem;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 2px 6px rgba(244, 166, 35, 0.35);
+}
+
+.btn-honey:hover {
+  background: #e09210;
+  color: var(--bark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(244, 166, 35, 0.45);
+}
+
+.btn-sage {
+  background: var(--sage);
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  border-radius: 30px;
+  padding: 0.6rem 1.6rem;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-sage:hover {
+  background: var(--sage-dark);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-outline-honey {
+  border: 2px solid var(--honey);
+  color: var(--bark);
+  font-weight: 700;
+  border-radius: 30px;
+  padding: 0.55rem 1.4rem;
+  background: transparent;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+
+.btn-outline-honey:hover {
+  background: var(--honey);
+  color: var(--bark);
+  transform: translateY(-2px);
+}
+
+/* ---- Section Titles ---- */
+.section-title {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+
+.section-title h2 {
+  font-size: 2rem;
+  display: inline-block;
+  padding-bottom: 0.5rem;
+}
+
+.section-title h2::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--honey);
+  border-radius: 2px;
+  margin: 0.4rem auto 0;
+}
+
+.section-title p {
+  color: var(--text-mid);
+  max-width: 580px;
+  margin: 0.5rem auto 0;
+}
+
+/* ---- Category Cards (homepage) ---- */
+.category-card {
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+  background: var(--warm-white);
+  box-shadow: 0 3px 12px rgba(107, 66, 38, 0.1);
+  height: 100%;
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 28px rgba(107, 66, 38, 0.18);
+}
+
+.category-card .card-icon {
+  font-size: 3.5rem;
+  padding: 1.5rem 1rem 0.5rem;
+}
+
+.category-card .card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--bark);
+}
+
+.category-card .card-text {
+  color: var(--text-mid);
+  font-size: 0.95rem;
+}
+
+/* ---- Product Cards (store pages) ---- */
+.product-card {
+  border: none;
+  border-radius: 14px;
+  background: var(--warm-white);
+  box-shadow: 0 3px 12px rgba(107, 66, 38, 0.1);
+  transition: transform 0.25s, box-shadow 0.25s;
+  overflow: hidden;
+  height: 100%;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 26px rgba(107, 66, 38, 0.18);
+}
+
+.product-card .product-img-wrap {
+  background: linear-gradient(135deg, var(--honey-light), var(--blush));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  font-size: 5rem;
+}
+
+.product-card .card-body {
+  padding: 1.2rem 1.4rem 1.6rem;
+}
+
+.product-card .card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  color: var(--bark);
+  margin-bottom: 0.3rem;
+}
+
+.product-card .badge-tag {
+  background: var(--honey-light);
+  color: var(--bark);
+  font-size: 0.75rem;
+  border-radius: 10px;
+  padding: 0.2rem 0.65rem;
+  font-weight: 600;
+}
+
+.product-card .price {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--sage-dark);
+  margin: 0.5rem 0;
+}
+
+.product-card .card-text {
+  font-size: 0.9rem;
+  color: var(--text-mid);
+  line-height: 1.55;
+}
+
+/* ---- Page Banner ---- */
+.page-banner {
+  background: linear-gradient(135deg, var(--honey-light) 0%, var(--blush) 100%);
+  padding: 3.5rem 1rem 3rem;
+  text-align: center;
+  border-bottom: 3px solid var(--honey);
+}
+
+.page-banner h1 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+.page-banner p {
+  color: var(--text-mid);
+  max-width: 540px;
+  margin: 0.5rem auto 0;
+}
+
+/* ---- Features strip (homepage) ---- */
+.features-strip {
+  background: linear-gradient(90deg, var(--sage) 0%, var(--sage-dark) 100%);
+  color: #fff;
+  padding: 2rem 1rem;
+}
+
+.feature-item {
+  text-align: center;
+  padding: 1rem;
+}
+
+.feature-item .fi-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.feature-item h5 {
+  color: #fff;
+  font-size: 1rem;
+  margin-bottom: 0.2rem;
+}
+
+.feature-item p {
+  font-size: 0.85rem;
+  opacity: 0.88;
+  margin: 0;
+}
+
+/* ---- Testimonial ---- */
+.testimonial-section {
+  background: var(--blush);
+  padding: 4rem 1rem;
+}
+
+.testimonial-card {
+  background: var(--warm-white);
+  border-radius: 14px;
+  padding: 2rem;
+  box-shadow: 0 3px 10px rgba(107, 66, 38, 0.1);
+  height: 100%;
+  border-left: 4px solid var(--honey);
+}
+
+.testimonial-card p {
+  font-style: italic;
+  color: var(--text-mid);
+}
+
+.testimonial-card .author {
+  font-weight: 700;
+  color: var(--bark);
+  margin-top: 1rem;
+}
+
+/* ---- Contact form ---- */
+.contact-section {
+  background: var(--warm-white);
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(107, 66, 38, 0.1);
+  padding: 2.5rem;
+}
+
+.form-control:focus {
+  border-color: var(--honey);
+  box-shadow: 0 0 0 0.2rem rgba(244, 166, 35, 0.25);
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--bark);
+}
+
+/* ---- About ---- */
+.about-highlight {
+  background: linear-gradient(135deg, var(--honey-light) 0%, #FEF9E7 100%);
+  border-radius: 14px;
+  padding: 2rem;
+  border-left: 5px solid var(--honey);
+}
+
+.about-stat {
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.about-stat .stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  color: var(--honey);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.about-stat .stat-label {
+  color: var(--text-mid);
+  font-size: 0.9rem;
+  margin-top: 0.3rem;
+}
+
+/* ---- Footer ---- */
+.footer-spring {
+  background: var(--bark);
+  color: #e8d5c0;
+  padding: 3rem 1rem 1.5rem;
+}
+
+.footer-spring h5 {
+  color: var(--honey);
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 1rem;
+}
+
+.footer-spring a {
+  color: #d4bc9f;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.footer-spring a:hover {
+  color: var(--honey);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.12);
+  margin-top: 2rem;
+  padding-top: 1rem;
+  text-align: center;
+  font-size: 0.82rem;
+  color: #b09a80;
+}
+
+/* ---- Floral Divider ---- */
+.floral-divider {
+  text-align: center;
+  color: var(--honey);
+  font-size: 1.4rem;
+  letter-spacing: 0.5rem;
+  margin: 0.5rem 0;
+  opacity: 0.6;
+}
+
+/* ---- Misc Utilities ---- */
+.bg-cream { background-color: var(--cream); }
+.bg-warm  { background-color: var(--warm-white); }
+.text-bark { color: var(--bark); }
+.text-sage { color: var(--sage-dark); }
+
+.section-pad { padding: 4rem 0; }
+
+.rounded-spring { border-radius: 14px; }
+
+/* ---- Responsive tweaks ---- */
+@media (max-width: 768px) {
+  .hero { padding: 3.5rem 1rem 3rem; }
+  .product-card .product-img-wrap { height: 160px; font-size: 4rem; }
+}
