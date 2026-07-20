@@ -124,9 +124,118 @@
     }
   }
 
+  /* ---- Checkout page rendering ---- */
+  function renderCheckout() {
+    var main = document.getElementById('checkoutMain');
+    if (!main) return; // not the checkout page
+
+    var cart = loadCart();
+    var empty = document.getElementById('checkoutEmpty');
+    var confirm = document.getElementById('checkoutConfirm');
+
+    // Don't override the confirmation view once shown
+    if (confirm && confirm.style.display === 'block') return;
+
+    if (cart.length === 0) {
+      main.style.display = 'none';
+      if (empty) empty.style.display = 'block';
+      return;
+    }
+
+    if (empty) empty.style.display = 'none';
+    main.style.display = 'flex';
+
+    var summary = document.getElementById('checkoutSummary');
+    if (summary) {
+      var html = '';
+      cart.forEach(function (item) {
+        html +=
+          '<div class="d-flex justify-content-between align-items-start py-2" style="border-bottom:1px solid rgba(107,66,38,0.1);">' +
+            '<div style="padding-right:0.5rem;">' +
+              '<div class="cart-line-name">' + item.name + '</div>' +
+              '<div class="cart-line-price">' + formatMoney(item.price) + ' × ' + item.qty + '</div>' +
+            '</div>' +
+            '<div class="cart-line-subtotal">' + formatMoney(item.price * item.qty) + '</div>' +
+          '</div>';
+      });
+      summary.innerHTML = html;
+    }
+
+    var total = formatMoney(cartTotal());
+    var sub = document.getElementById('coSubtotal');
+    var tot = document.getElementById('coTotal');
+    if (sub) sub.textContent = total;
+    if (tot) tot.textContent = total;
+  }
+
+  function makeOrderNumber() {
+    var n = (loadCart().reduce(function (s, i) { return s + i.qty; }, 0) * 37 +
+             new Date().getTime() % 10000);
+    return '#GM-' + String(n % 100000).padStart(5, '0');
+  }
+
+  function wireCheckoutForm() {
+    var form = document.getElementById('checkoutForm');
+    if (!form) return;
+
+    // Toggle shipping fields based on delivery method
+    var shipFields = document.getElementById('shipFields');
+    function updateShipVisibility() {
+      var pickup = document.getElementById('delPickup');
+      if (shipFields) shipFields.style.display = (pickup && pickup.checked) ? 'none' : 'flex';
+    }
+    var radios = form.querySelectorAll('input[name="delivery"]');
+    radios.forEach(function (r) { r.addEventListener('change', updateShipVisibility); });
+    updateShipVisibility();
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      if (loadCart().length === 0) { renderCheckout(); return; }
+
+      // Basic validation — required contact fields always; address only when shipping
+      var required = ['coFirst', 'coLast', 'coEmail', 'coPhone'];
+      var pickup = document.getElementById('delPickup');
+      if (!(pickup && pickup.checked)) {
+        required = required.concat(['coAddress', 'coCity', 'coState', 'coZip']);
+      }
+
+      var valid = true;
+      required.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        var ok = el.value.trim() !== '' && !(el.type === 'email' && !el.checkValidity());
+        el.classList.toggle('is-invalid', !ok);
+        if (!ok) valid = false;
+      });
+      if (!valid) {
+        form.querySelector('.is-invalid').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      // Success — capture details, show confirmation, clear cart
+      var orderNum = makeOrderNumber();
+      var total = formatMoney(cartTotal());
+      var email = document.getElementById('coEmail').value.trim();
+
+      var confirmEl = document.getElementById('checkoutConfirm');
+      var main = document.getElementById('checkoutMain');
+      document.getElementById('confirmOrderNum').textContent = orderNum;
+      document.getElementById('confirmEmail').textContent = email;
+      document.getElementById('confirmTotal').textContent = total;
+
+      clearCart();
+      if (main) main.style.display = 'none';
+      if (confirmEl) confirmEl.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
   /* ---- Event wiring ---- */
   document.addEventListener('DOMContentLoaded', function () {
     renderCart();
+    renderCheckout();
+    wireCheckoutForm();
 
     // Add-to-cart buttons on product cards
     document.querySelectorAll('.add-to-cart').forEach(function (btn) {
@@ -195,10 +304,9 @@
         } else if (action === 'clear') {
           clearCart();
         } else if (action === 'checkout') {
-          var total = formatMoney(cartTotal());
-          alert('Thank you! Your order totaling ' + total +
-                ' is ready.\n\nThis demo store does not process payments yet — ' +
-                'please use the Contact page to finalize your order and we\'ll send an invoice.');
+          if (loadCart().length > 0) {
+            window.location.href = 'checkout.html';
+          }
         }
       });
     }
