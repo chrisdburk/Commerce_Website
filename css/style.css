@@ -452,6 +452,157 @@ a:hover {
 
 .rounded-spring { border-radius: 14px; }
 
+/* ---- Cart: navbar icon & badge ---- */
+.cart-toggle {
+  position: relative;
+  background: rgba(107, 66, 38, 0.12);
+  border: none;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  font-size: 1.2rem;
+  color: var(--bark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.cart-toggle:hover {
+  background: rgba(107, 66, 38, 0.22);
+  transform: translateY(-1px);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--sage-dark);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  line-height: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+/* ---- Cart: product-card buy controls ---- */
+.buy-controls {
+  margin-top: 0.75rem;
+}
+
+.buy-controls .qty-group {
+  max-width: 130px;
+}
+
+.buy-controls .qty-group .btn-qty,
+.cart-qty-group .btn-qty {
+  background: var(--honey-light);
+  border: 1px solid var(--petal);
+  color: var(--bark);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.buy-controls .qty-group .btn-qty:hover,
+.cart-qty-group .btn-qty:hover {
+  background: var(--honey);
+}
+
+.buy-controls .qty-input,
+.cart-qty-input {
+  border: 1px solid var(--petal);
+  font-weight: 600;
+  color: var(--bark);
+  background: var(--warm-white);
+  max-width: 48px;
+}
+
+.buy-controls .qty-input:focus {
+  box-shadow: none;
+  border-color: var(--honey);
+}
+
+/* ---- Cart: offcanvas drawer ---- */
+.cart-drawer {
+  background: var(--cream);
+  width: 380px !important;
+}
+
+.cart-drawer .offcanvas-header {
+  background: linear-gradient(135deg, var(--honey) 0%, var(--petal) 100%);
+  border-bottom: 2px solid var(--honey);
+}
+
+.cart-drawer .offcanvas-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--bark);
+  font-weight: 700;
+}
+
+.cart-line {
+  border-bottom: 1px solid rgba(107, 66, 38, 0.12);
+}
+
+.cart-line-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.98rem;
+  color: var(--bark);
+  line-height: 1.25;
+}
+
+.cart-line-price {
+  font-size: 0.8rem;
+  color: var(--text-mid);
+}
+
+.cart-qty-group {
+  max-width: 110px;
+}
+
+.cart-line-subtotal {
+  font-weight: 700;
+  color: var(--sage-dark);
+  font-size: 1rem;
+}
+
+.cart-remove {
+  font-size: 0.78rem;
+  color: var(--bark-light);
+  text-decoration: none;
+}
+
+.cart-remove:hover {
+  color: #c0392b;
+  text-decoration: underline;
+}
+
+.cart-footer {
+  border-top: 2px solid var(--honey);
+  background: var(--warm-white);
+  padding: 1.25rem;
+}
+
+.cart-total-row {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--bark);
+}
+
+.cart-total-row strong {
+  color: var(--sage-dark);
+}
+
+@media (max-width: 420px) {
+  .cart-drawer { width: 100% !important; }
+}
+
 /* ---- Responsive tweaks ---- */
 @media (max-width: 768px) {
   .hero { padding: 3.5rem 1rem 3rem; }
